@@ -24,6 +24,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://safe-whale.readthedocs.io/en/latest/"
+Homepage = "https://github.com/matthewdeanmartin/safe_whale"
 Repository = "https://github.com/matthewdeanmartin/safe_whale"
 issues = "https://github.com/matthewdeanmartin/safe_whale/issues/"
 
