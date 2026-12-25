@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Safe Runner: Cool Python Apps → Dockerfile or Container Command</title>
+  <title>Safe Whale demo | Build a hardened container command</title>
+  <meta name="description" content="Pick a Python command-line tool and get a hardened Dockerfile or container run command. Runs in your browser." />
+  <link rel="canonical" href="https://matthewdeanmartin.github.io/safe_whale/demo/" />
+  <link rel="icon" href="../mark.svg" />
   <style>
     :root {
       --bg: #0b1020;
@@ -24,8 +27,6 @@
     header { display:flex; align-items:center; gap:16px; margin-bottom: 16px; }
     header h1 { font-size: 20px; margin: 0; letter-spacing: 0.2px; }
     header .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #1c2646; color: var(--muted); }
-/*     .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
-    /* Replace this: grid-template-columns: 360px 1fr; */ */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
@@ -88,8 +89,9 @@
 <body>
   <div class="app">
     <header>
-      <h1>Safe Runner • Cool <span style="color:var(--accent)">Python</span> Apps</h1>
-      <span class="badge">Static generator → Dockerfile / run</span>
+      <h1>Safe Whale builder</h1>
+      <span class="badge">Writes the command. Runs nothing.</span>
+      <a href="../" style="color:var(--accent); margin-left:auto;">About Safe Whale</a>
     </header>
 
     <div class="grid">
@@ -289,7 +291,7 @@
   }
   function escapeShellArg(s) {
     if (s == null) return '';
-    return (s + '').replace(/'/g, "'\''");
+    return (s + '').replace(/'/g, "'\\''");
   }
   function parsePipInstall(cmd) {
     if (!cmd) return '';
@@ -342,17 +344,21 @@
     }
   }
 
+  function stdinFlags() {
+    return { interactive: ' -it', pipe: ' -i' }[state.interaction] || '';
+  }
+
   function genDockerfile() {
     const pkgSpec = state.pkgSpec || (state.selected?.name || 'example');
     const entry = state.entrypoint || baseProjectFromSpec(pkgSpec) || 'python';
     const aptUser = (state.aptPkgs || '').trim();
 
-    // If interactive shell requested, ensure bash exists in image
-    const aptNeeded = state.interaction === 'interactive' ? (aptUser ? aptUser + ' bash' : 'bash') : aptUser;
+    // python:3.13-slim already ships bash, so an interactive shell needs nothing extra
+    const aptNeeded = aptUser;
     const aptStep = aptNeeded ? `
 # Optional system packages
-RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${aptNeeded} \
+RUN apt-get update \\
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${aptNeeded} \\
  && rm -rf /var/lib/apt/lists/*` : '';
 
     const userStep = state.nonRoot ? `
@@ -366,8 +372,8 @@ WORKDIR /root`;
 # Minimal image that installs a single Python app and runs it as non-root.
 FROM python:3.13-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
+ENV PYTHONDONTWRITEBYTECODE=1 \\
+    PYTHONUNBUFFERED=1 \\
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # Install OS deps first (if any)${aptStep}
@@ -389,27 +395,25 @@ CMD [\"--help\"]
 `;
     }
 
-    // Runtime hardening examples
-    const engine = state.engine;
-    const baseRun = `${engine} run --rm${state.interaction === 'interactive' ? ' -it' : ''}`;
-    const pipePrefix = state.interaction === 'pipe' ? `echo \"YOUR_INPUT\" | ` : '';
-    const imgHint = `<your-built-image>`;
-
+    // Build and run commands, one flag per line, as comments
+    const run = [`${state.engine} run --rm${stdinFlags()}`];
+    if (state.readOnly) run.push('--read-only');
+    if (state.limitPids) run.push('--pids-limit=256');
+    run.push(`--memory=${state.memMb}m`, `--cpus=${state.cpus}`);
+    if (state.noNewPrivs) run.push('--security-opt=no-new-privileges');
+    if (state.capDropAll) run.push('--cap-drop=ALL');
+    if (state.nonRoot) run.push('--user 10001:10001');
+    if (state.tmpfsTmp) run.push('--tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m', '--tmpfs /var/tmp:rw,nosuid,nodev,noexec,size=64m');
+    if (state.blockNet) run.push('--network none');
+    if (state.mountDir) run.push(`-v ${state.mountDir}`);
+    run.push('my-tool' + (state.interaction === 'interactive' ? '' : ' ' + (state.cliArgs || '--help')));
+    const pipePrefix = state.interaction === 'pipe' ? 'echo "YOUR_INPUT" | ' : '';
     df += `
-# Suggested runtime hardening (example):
-# ${pipePrefix}${baseRun} \
-#   ${state.readOnly ? '--read-only \
-#   ' : ''}${state.limitPids ? '--pids-limit=256 \
-#   ' : ''}--memory=${state.memMb}m \
-#   --cpus=${state.cpus} \
-#   ${state.noNewPrivs ? '--security-opt=no-new-privileges \
-#   ' : ''}${state.capDropAll ? '--cap-drop=ALL \
-#   ' : ''}${state.nonRoot ? '--user 65532:65532 \
-#   ' : ''}${state.tmpfsTmp ? '--tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
-#   --tmpfs /var/tmp:rw,nosuid,nodev,noexec,size=64m \
-#   ' : ''}${state.blockNet ? '--network none \
-#   ' : ''}${state.mountDir ? `-v ${state.mountDir} \
-#   ` : ''}${imgHint}${state.interaction === 'interactive' ? '' : ` ${entry} ${state.cliArgs || '--help'}`}
+# Build it:
+#   ${state.engine} build -t my-tool .
+#
+# Run it (paste without the leading "# "):
+# ${pipePrefix}${run.join(' \\\n#   ')}
 `;
 
     return df;
@@ -424,13 +428,15 @@ CMD [\"--help\"]
 
     const parts = [engine, 'run', '--rm'];
 
-    if (state.interaction === 'interactive') parts.push('-it');
+    if (stdinFlags()) parts.push(stdinFlags().trim());
     if (state.readOnly) parts.push('--read-only');
     if (state.limitPids) { parts.push('--pids-limit', '256'); }
     parts.push('--memory', `${state.memMb}m`, '--cpus', `${state.cpus}`);
     if (state.noNewPrivs) parts.push('--security-opt', 'no-new-privileges');
     if (state.capDropAll) parts.push('--cap-drop', 'ALL');
-    if (state.nonRoot) parts.push('--user', '65532:65532');
+    if (state.nonRoot) parts.push('--user', '10001:10001');
+    // Scratch space for the install: writable even with a read-only root and no root user
+    parts.push('--tmpfs', '/app:rw,exec,nosuid,nodev,size=512m,mode=1777', '-e', 'HOME=/app');
     if (state.tmpfsTmp) {
       parts.push('--tmpfs', '/tmp:rw,nosuid,nodev,noexec,size=64m');
       parts.push('--tmpfs', '/var/tmp:rw,nosuid,nodev,noexec,size=64m');
@@ -448,16 +454,17 @@ CMD [\"--help\"]
 
     // Build the shell command; ensure bash for interactive if requested
     const cmdLines = [];
-    const aptNeeded = state.interaction === 'interactive' ? (aptUser ? aptUser + ' bash' : 'bash') : aptUser;
+    const aptNeeded = aptUser;
     if (aptNeeded) {
       cmdLines.push('apt-get update');
       cmdLines.push('DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ' + aptNeeded);
       cmdLines.push('rm -rf /var/lib/apt/lists/*');
     }
-    cmdLines.push('pip install --no-cache-dir "' + pkgSpec.replace(/"/g,'\"') + '"');
+    cmdLines.push('export PATH="$HOME/.local/bin:$PATH"');
+    cmdLines.push('pip install --no-cache-dir --user --quiet "' + pkgSpec.replace(/["$`\\]/g, '') + '"');
 
     if (state.interaction === 'interactive') {
-      cmdLines.push('exec bash -l');
+      cmdLines.push('exec bash');
     } else {
       cmdLines.push('exec ' + entry + (args ? ' ' + args : ''));
     }
@@ -466,9 +473,9 @@ CMD [\"--help\"]
     let final = parts.join(' ');
 
     if (state.interaction === 'pipe') {
-      final = 'echo "YOUR_INPUT" | ' + final + ' sh -lc ' + '\'' + escapeShellArg(sh) + '\'';
+      final = 'echo "YOUR_INPUT" | ' + final + ' sh -c ' + '\'' + escapeShellArg(sh) + '\'';
     } else {
-      final += ' sh -lc ' + '\'' + escapeShellArg(sh) + '\'';
+      final += ' sh -c ' + '\'' + escapeShellArg(sh) + '\'';
     }
 
     return final;
@@ -488,6 +495,8 @@ CMD [\"--help\"]
       out.textContent = genRunCommand();
       if (state.blockNet) {
         warn.innerHTML = '<span class="warn">⚠</span> Blocking network here will prevent <code>pip install</code> from fetching the package. Either uncheck “block network” or build a Dockerfile image first.';
+      } else if (state.aptPkgs.trim() && (state.nonRoot || state.readOnly || state.capDropAll)) {
+        warn.innerHTML = '<span class="warn">⚠</span> System packages can’t be installed at run time with these protections on. Use Dockerfile mode, which installs them when the image is built.';
       } else {
         warn.textContent = '';
       }
