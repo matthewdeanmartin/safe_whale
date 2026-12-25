@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safe Whale | Run Python CLI tools in locked-down containers</title>
+    <meta
+      name="description"
+      content="Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/safe_whale/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Safe Whale | Run Python CLI tools in locked-down containers" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/safe_whale/" />
+    <meta
+      property="og:description"
+      content="Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/safe_whale/preview.png" />
+    <meta property="og:image:alt" content="Safe Whale | Run Python CLI tools in locked-down containers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "safe-whale",
+        "url": "https://matthewdeanmartin.github.io/safe_whale/",
+        "description": "Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/safe_whale",
+        "sameAs": "https://pypi.org/project/safe-whale/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("safe_whale:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 22c0-8 7-12 15-12 8 0 13 5 14 11 2 0 4-3 3-6M4 22c0 6 6 10 14 10 9 0 15-4 15-11M11 20v.1M19 10V5m0 0-4-2m4 2 4-2" /></svg
+        >Safe Whale</strong
+      >
+      <nav aria-label="Project">
+        <a href="demo/">Demo</a>
+        <a href="https://safe-whale.readthedocs.io/en/latest/">Read the Docs</a
+        ><a href="https://github.com/matthewdeanmartin/safe_whale">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Lagoon</option>
+            <option value="alt">Coral</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section>
+        <small>Safe Whale · CLI + desktop GUI · Alpha</small>
+        <h1>Try the tool.<br /><em>Keep your files out of it.</em></h1>
+        <p>
+          Safe Whale runs command-line tools from PyPI inside a locked-down container. The commands
+          look like pipx, but a tool can’t read your files unless you mount them.
+        </p>
+        <pre><code>pipx install safe-whale</code></pre>
+        <p><a class="go" href="demo/">Build a command in your browser</a></p>
+      </section>
+      <figure>
+        <svg class="scene" viewBox="0 0 1000 430" role="img" aria-labelledby="scene-t">
+          <title id="scene-t">A whale carries the command-line tool ruff safely inside it. Your .env file, SSH keys and home folder stay outside.</title>
+          <path class="sea" d="M0 96q62-30 125 0t125 0 125 0 125 0 125 0 125 0 125 0 125 0V430H0Z" />
+          <path class="deep" d="M0 350q250-60 500-10t500-20V430H0Z" />
+          <path class="body" d="M70 250C70 150 190 92 350 96c150 4 250 66 322 128 40-4 66-36 62-86 34 4 54 22 62 48 20-22 48-30 78-22-8 58-54 100-112 112-52 76-172 114-342 114C180 390 70 340 70 250Z" />
+          <path class="belly" d="M72 268c60 40 180 62 330 50 110-8 200-28 258-66-20 80-130 138-290 138C190 390 82 346 72 268Z" />
+          <path class="line" d="M92 262q46 26 88 12" /><circle class="eye" cx="160" cy="222" r="9" />
+          <path class="fin" d="M300 330c-10 40-40 66-84 72 0-36 14-62 40-78Z" />
+          <rect class="pod" x="262" y="150" width="290" height="132" rx="16" />
+          <text class="cmd" x="286" y="194">$ ruff check</text><text class="cmd dim" x="286" y="226">read-only disk</text><text class="cmd dim" x="286" y="254">no root, 1 GB, 1 CPU</text>
+          <g class="out"><rect x="846" y="232" width="128" height="42" rx="8" /><text x="910" y="259">.env</text><rect x="800" y="300" width="174" height="42" rx="8" /><text x="887" y="327">SSH keys</text><rect x="730" y="368" width="244" height="42" rx="8" /><text x="852" y="395">your home folder</text></g>
+        </svg>
+      </figure>
+      <section class="split">
+        <div>
+          <h2>Run one tool, once</h2>
+          <p>
+            You need Python 3.11 or newer and a container engine. Docker gets the most use; Podman,
+            nerdctl and Finch are detected too.
+          </p>
+          <p>Add <code>--dry-run</code> to see the Dockerfile and commands first, without running them.</p>
+        </div>
+        <pre><code>safe-whale run --dry-run ruff -- --version
+safe-whale run ruff -- --version
+safe-whale install ruff
+safe-whale list</code></pre>
+      </section>
+      <section class="split">
+        <div>
+          <h2>What’s locked down by default</h2>
+          <ul>
+            <li>The container’s disk is read-only, apart from small temporary folders.</li>
+            <li>The tool runs as an ordinary user with no Linux capabilities.</li>
+            <li>It gets 1 GB of memory, one CPU and 256 processes.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What isn’t</h2>
+          <ul>
+            <li>The network stays on until you add <code>--block-network</code>.</li>
+            <li>A folder you mount is visible to the tool.</li>
+            <li>A container is a strong fence, but it isn’t a virtual machine.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/safe-whale/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/safe_whale/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/safe_whale">GitHub</a><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("safe_whale:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
