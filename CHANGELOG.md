@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Requires Python 3.11 or newer; Python 3.10 is no longer supported.
 
+### Added
+- Python 3.15 support.
+
 ## [0.1.0] - 2026-06-20
 ### Added
 - Initial release of `safe_whale`: run Python CLI tools safely in Docker containers, as easy as pipx.
