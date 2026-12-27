@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Requires Python 3.11 or newer; Python 3.10 is no longer supported.
 
 ### Added
+- Runs from a git clone with only the standard library; `platformdirs` is used when it is installed
 - Python 3.15 support.
 
 ## [0.1.0] - 2026-06-20

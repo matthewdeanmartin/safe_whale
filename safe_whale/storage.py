@@ -5,12 +5,28 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
-from platformdirs import user_data_dir
-
 from safe_whale.models import ManagedAsset, Profile, RunConfig, RunResult
+
+
+def _default_data_dir() -> Path:
+    """Return the per-user data folder, with or without platformdirs."""
+    try:
+        from platformdirs import user_data_dir  # pylint: disable=import-outside-toplevel
+    except ImportError:
+        # Running from a git clone with no packages. These match platformdirs' paths.
+        if sys.platform == "win32":
+            local = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
+            return Path(local) / "matthewdeanmartin" / "safe-whale"
+        if data_home := os.environ.get("XDG_DATA_HOME", "").strip():
+            return Path(data_home) / "safe-whale"
+        if sys.platform == "darwin":
+            return Path.home() / "Library" / "Application Support" / "safe-whale"
+        return Path.home() / ".local" / "share" / "safe-whale"
+    return Path(user_data_dir("safe-whale", "matthewdeanmartin"))
 
 
 def _data_dir() -> Path:
@@ -19,7 +35,7 @@ def _data_dir() -> Path:
         p = Path(override).expanduser()
         p.mkdir(parents=True, exist_ok=True)
         return p
-    p = Path(user_data_dir("safe-whale", "matthewdeanmartin"))
+    p = _default_data_dir()
     p.mkdir(parents=True, exist_ok=True)
     return p
 

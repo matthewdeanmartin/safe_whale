@@ -25,9 +25,29 @@ safely or install a wrapper command.
 - Browser-hosted PyScript and direct Pyodide experiments. The Browser Python tab auto-loads a pure-Python package demo
   so package installation is visible on first run.
 
+## Installation
+
+```bash
+pipx install safe-whale
+```
+
+### Run from a git clone, without installing
+
+This needs only Python and tkinter: no pip, no virtual environment and no access to PyPI.
+
+```bash
+git clone https://github.com/matthewdeanmartin/safe_whale.git
+cd safe_whale
+python -m safe_whale
+```
+
+No git? Use **Code > Download ZIP** on GitHub, unzip it, and run the last command in that folder.
+
+Building and running tools still needs a container engine such as Docker. There are no optional extras.
+
 ## Quick Start
 
-Install dependencies and launch the app:
+For development, install dependencies and launch the app:
 
 ```powershell
 uv sync
