@@ -8,7 +8,7 @@
     <title>Safe Whale | Run Python CLI tools in locked-down containers</title>
     <meta
       name="description"
-      content="Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands."
+      content="Install Safe Whale from PyPI with pipx to run Python command-line tools in containers from your terminal or the desktop app."
     />
     <link rel="canonical" href="https://matthewdeanmartin.github.io/safe_whale/" />
     <link rel="icon" href="mark.svg" />
@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://matthewdeanmartin.github.io/safe_whale/" />
     <meta
       property="og:description"
-      content="Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands."
+      content="Install Safe Whale from PyPI with pipx to run Python command-line tools in containers from your terminal or the desktop app."
     />
     <meta property="og:image" content="https://matthewdeanmartin.github.io/safe_whale/preview.png" />
     <meta property="og:image:alt" content="Safe Whale | Run Python CLI tools in locked-down containers" />
@@ -29,7 +29,7 @@
         "@type": "SoftwareSourceCode",
         "name": "safe-whale",
         "url": "https://matthewdeanmartin.github.io/safe_whale/",
-        "description": "Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands.",
+        "description": "Install Safe Whale from PyPI with pipx to run Python command-line tools in containers from your terminal or the desktop app.",
         "programmingLanguage": "Python",
         "codeRepository": "https://github.com/matthewdeanmartin/safe_whale",
         "sameAs": "https://pypi.org/project/safe-whale/",
@@ -136,11 +136,12 @@
       <div class="intro"><section>
         <h1>Run Python tools in a container</h1>
         <p>
-          Choose a PyPI tool and get a Dockerfile plus a Bash or PowerShell script to run it.
-          To use it from any folder, choose <b>Install on PATH</b> in the builder for a single
-          launcher with the Dockerfile built in.
+          Install <a href="https://pypi.org/project/safe-whale/">Safe Whale from PyPI</a> to run
+          command-line tools in Docker. Use the desktop app to inspect a tool’s settings or
+          run it directly from your terminal.
         </p>
-        <p><a class="go" href="demo/">Build a Dockerfile and launcher</a></p>
+        <pre class="install"><code>pipx install safe-whale</code></pre>
+        <p>Then run <code>safe-whale</code> to open the app or <code>safe-whale --help</code> for CLI commands.</p>
       </section>
       <figure>
         <svg class="scene" viewBox="0 0 1000 430" role="img" aria-labelledby="scene-t">
@@ -158,17 +159,13 @@
       </figure></div>
       <section class="split">
         <div>
-          <h2>Use the Python app</h2>
+          <h2>Try Ruff</h2>
           <p>
-            After installation, <code>safe-whale</code> opens the desktop app. From a source checkout,
-            <code>python -m safe_whale</code> opens the same app.
-            Choose a package there to inspect its settings or start a container.
-            The browser builder works without installing Python. Running its downloads needs a container engine such as Docker.
+            Start Docker. In the desktop app, select Ruff in the Catalog and choose <b>Show Dockerfile</b>
+            to inspect the image recipe. From a source checkout, <code>python -m safe_whale</code> opens the same app.
           </p>
-          <p>For terminal use, install Safe Whale with pipx. The dry run previews the Dockerfile and commands.
-            The last command builds the image and prints Ruff’s version from inside the container.</p>
-          <pre><code>pipx install safe-whale
-safe-whale run --dry-run ruff -- --version
+          <p>From the terminal, preview the build with a dry run, then print Ruff’s version from inside the container.</p>
+          <pre><code>safe-whale run --dry-run ruff -- --version
 safe-whale run ruff -- --version</code></pre>
         </div>
         <figure class="desktop-preview">
@@ -178,6 +175,12 @@ safe-whale run ruff -- --version</code></pre>
           </a>
           <figcaption>Ruff in the desktop app’s Catalog</figcaption>
         </figure>
+      </section>
+      <section>
+        <h2>Generate a standalone launcher</h2>
+        <p>The browser builder generates a Dockerfile and a Bash or PowerShell script without installing
+          Safe Whale. Choose <b>Install on PATH</b> for a single launcher with the Dockerfile built in.</p>
+        <a href="demo/">Build a Dockerfile and launcher</a>
       </section>
       <section class="split">
         <div>

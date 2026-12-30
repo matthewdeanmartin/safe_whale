@@ -201,12 +201,6 @@ details {
   border-bottom: 1px solid var(--ink);
 }
 .intro p { margin: 1rem 0; }
-.intro .go {
-  background: var(--ink);
-  color: var(--paper);
-  padding: .65em 1em;
-  border-radius: .4em;
-}
 .appearance { border: 0; position: relative; }
 .appearance summary { padding: .25rem; }
 .appearance #display {
@@ -229,12 +223,14 @@ pre {
   border: 0;
   border-radius: 1rem;
 }
-section:first-child pre {
+.intro .install {
   width: fit-content;
-  background: var(--a);
-  color: var(--bg);
-  border-radius: 4rem;
-  padding: 0.8em 2em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-inline-start: .3rem solid var(--a);
+  border-radius: .4rem;
+  padding: .75em 1em;
 }
 figure {
   overflow-x: auto;

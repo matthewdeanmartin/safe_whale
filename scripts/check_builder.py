@@ -69,6 +69,12 @@ def main() -> None:
                 browser = playwright.chromium.launch(channel=channel)
                 page = browser.new_page(viewport={"width": 1280, "height": 800})
                 page.goto(f"http://127.0.0.1:{server.server_port}/")
+                for width, height in ((390, 844), (1280, 800)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    package = page.get_by_role("link", name="Safe Whale from PyPI")
+                    expect(package).to_have_attribute("href", "https://pypi.org/project/safe-whale/")
+                    expect(package).to_be_in_viewport(ratio=1)
+                    expect(page.get_by_text("pipx install safe-whale", exact=True)).to_be_in_viewport(ratio=1)
                 page.get_by_role("link", name="Build a Dockerfile and launcher").click()
                 example = page.get_by_role("heading", name="Try Ruff on a line of Python")
                 expect(example).to_be_visible()
