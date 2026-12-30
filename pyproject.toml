@@ -1,6 +1,6 @@
 [project]
 name = "safe-whale"
-version = "0.1.0"
+version = "0.2.0"
 description = "Run Python CLI tools safely in Docker containers — as easy as pipx"
 readme = "README.md"
 authors = [{ name = "Matthew Martin", email = "matthewdeanmartin@gmail.com" }]
