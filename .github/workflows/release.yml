@@ -61,7 +61,7 @@ jobs:
       id-token: write # Authenticate the PyPI trusted-publisher upload.
     environment:
       name: pypi
-      url: https://pypi.org/p/safe-whale-docker
+      url: https://pypi.org/p/safe-whale
     steps:
       - uses: actions/download-artifact@v8.0.2
         with:
