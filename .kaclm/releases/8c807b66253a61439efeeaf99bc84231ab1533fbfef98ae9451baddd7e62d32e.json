@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tag": "v0.1.0",
+  "version": "0.1.0",
+  "base_sha": "b02d39c9b7abbb7b1f0315bdf34c5b8570c7b1fc",
+  "component": "default",
+  "repository": "matthewdeanmartin/safe_whale",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": []
+}
