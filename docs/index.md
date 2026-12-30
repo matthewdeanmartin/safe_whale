@@ -2,7 +2,23 @@
 
 `safe-whale` runs Python command-line tools in hardened container images and can install wrapper commands for repeated use. It is intentionally close to `pipx` in vocabulary, but the isolation boundary is a container image instead of a Python virtual environment.
 
-Use `safe-whale` when you want to try or keep a PyPI CLI while avoiding direct installation into your user Python environment.
+For a first run, use the [browser builder guide](usage/browser-builder.md). It walks through linting one
+line with Ruff in Bash or PowerShell and installing a self-contained launcher on PATH.
+
+For saved profiles, run history, and managed wrappers, [install the Python app](installation.md).
+Run `safe-whale` to open the desktop app or `safe-whale --help` for terminal commands.
+
+## First run in the desktop app
+
+Open **Catalog**, select Ruff, and set its arguments to `--version`. **Show Dockerfile** previews
+what will be built. For Ruff, **Sample Run** builds the image and shows the output. For full-screen terminal tools,
+use **Run in Terminal**.
+
+[![Safe Whale’s Tkinter Catalog with Ruff selected, its container settings, and the generated Dockerfile in the output panel.](assets/tkinter-catalog.png)](assets/tkinter-catalog.png)
+
+Choose **Save as Profile** to reuse the settings. **Profiles** can reopen a saved configuration
+in the catalog. **Launchers** lets you choose a wrapper directory and install the selected profile.
+**Activity** shows run history, and **Cleanup** lists tracked assets.
 
 ## Current Feature Set
 
@@ -17,7 +33,8 @@ Use `safe-whale` when you want to try or keep a PyPI CLI while avoiding direct i
 
 ## Status
 
-This is early v2 work. Docker is the most exercised container path. Podman, nerdctl, and Finch are detected and can be selected, but they have a smaller test surface today.
+Docker is the most exercised container path. The Python app also detects Podman, nerdctl, and Finch.
+The standalone builder lets you choose an engine manually.
 
 Browser Python is experimental and separate from the container workflow. It can run browser-compatible Python and pure-Python packages, but it is not a general replacement for container-backed PyPI CLI tools.
 

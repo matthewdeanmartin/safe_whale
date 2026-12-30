@@ -11,7 +11,8 @@ safe-whale environment
 
 ## Global Options
 
-Global options can appear before or after subcommands:
+These shared options can appear before or after a subcommand. With `run`, put Safe Whale options
+before the app name. Everything following the app name is forwarded to the container command.
 
 - `--dry-run` prints the Dockerfile, build command, run command, profile changes, or cleanup actions without performing them.
 - `--engine docker|podman|nerdctl|finch` selects a container engine. If omitted, safe-whale auto-detects an installed engine.
@@ -39,10 +40,10 @@ Useful run/build options:
 - `--entrypoint` chooses the executable inside the image.
 - `--apt` / `--apt-package` adds Debian packages to the image build.
 - `--interaction immediate|interactive|pipe` controls stdio behavior.
-- `--stdin-file` displays redirected stdin for pipe-mode dry runs.
+- `--stdin-file` feeds a local file to the tool when used with `--interaction pipe`.
 - `--mount host_path:container_path[:ro|rw]` bind mounts a host path.
 - `--memory` / `--memory-mb` and `--cpus` set resource limits.
-- `--network` allows runtime network access.
+- `--network` allows runtime network access (the Python CLI default).
 - `--block-network` runs with `--network none`.
 - `--read-only` / `--writable` controls the container root filesystem.
 - `--non-root` / `--root` controls the runtime user.
@@ -63,7 +64,12 @@ safe-whale install ruff
 wrapper per command (so a package that ships several commands gets several wrappers). On Windows each command produces a
 `.cmd` plus a `.ps1` companion. When run in a terminal, `install` first asks for the tool's usage pattern and whether to
 use a read-only root filesystem; pass `--yes` (or `--no-input`) to skip the prompts and accept defaults plus any flags
-given. `--skip-build` skips discovery and installs only the declared entry point.
+given. `--skip-build` skips discovery and writes a fallback wrapper unless you also pass `--no-wrapper`.
+That wrapper needs its matching image before it can run.
+
+**Multiple executables:** A wrapper for a secondary command can reference a different image tag
+from the one built during installation. To run that executable directly, select the package and command
+explicitly, for example `safe-whale run --spec httpie https -- --help`.
 
 Install without building the image first:
 
@@ -86,10 +92,12 @@ safe-whale install ruff black
 Single-package wrapper naming options:
 
 - `--name` sets the saved profile name.
-- `--launcher-name` sets the wrapper command name.
+- `--launcher-name` supplies the fallback name when discovery is skipped or finds no commands.
+  With one discovered command, its name wins. With several, the explicit name replaces the list.
+  A renamed wrapper can require an image with a matching entry point.
 - `--suffix` appends a suffix to generated profile names.
 - `--no-wrapper` saves/builds a profile without writing a wrapper.
-- `--force` allows overwriting profile or wrapper metadata.
+- Installing again can replace existing profiles and wrapper files. `--force` is accepted for compatibility.
 - `--yes` / `-y` (alias `--no-input`) skips interactive prompts and accepts defaults.
 
 ## Build Without Installing
@@ -116,7 +124,8 @@ safe-whale uninstall ruff
 safe-whale uninstall-all
 ```
 
-`upgrade` and `upgrade-all` currently rebuild installed profile images from the stored specs. They do not mutate a virtual environment because safe-whale does not create one for installed tools.
+`upgrade` and `upgrade-all` rebuild images from the stored specs using the engine’s normal build
+cache. A cached install layer can retain a previously installed package version.
 
 ## Cleanup and Diagnostics
 

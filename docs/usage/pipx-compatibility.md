@@ -14,7 +14,8 @@
 
 ## Commands With Container-Backed Behavior
 
-- `run`: build if needed and run an app.
+- `run`: invoke the image build, which can reuse cached layers, then run the app.
+- `build`: build the image without running the tool or installing a wrapper.
 - `install`: save a profile, optionally build the image, discover the package's entry-point commands, and write a
   wrapper per command.
 - `install-all`: install packages found in a `pipx list --json` metadata file.

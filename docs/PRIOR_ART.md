@@ -47,11 +47,9 @@ They are excellent when Python virtual environment isolation is enough. `safe-wh
 The specific niche that still appears useful is:
 
 ```bash
-safe-whale install ruff
-safe-whale install git+https://example.com/project.git
-safe-whale run black -- .
-ruff check .
-safe-whale upgrade-all
+safe-whale install --yes ruff
+safe-whale run --block-network ruff -- --version
+safe-whale list
 safe-whale uninstall ruff
 ```
 
@@ -60,8 +58,8 @@ with a tool that:
 - resolves Python packages from PyPI or direct package specifications;
 - builds or reuses a per-tool container image;
 - creates host wrappers in a user-controlled wrapper directory;
-- mounts the current working directory deliberately;
-- handles UID/GID, Windows shell behavior, cache directories, environment variables, stdin/stdout, and secrets carefully;
+- shares a host directory when the user supplies a bind mount;
+- runs tools as an unprivileged user by default and supports standard input for pipe filters;
 - supports one-shot `pipx run`-style execution;
 - can later move to faster image builds, for example by using uv inside generated images.
 
@@ -94,10 +92,11 @@ RUN pip install --no-cache-dir cowsay
 ENTRYPOINT ["cowsay"]
 ```
 
-A future uv-backed image could use Astral's [uv Docker integration](https://docs.astral.sh/uv/guides/integration/docker/) and install tools into `/usr/local/bin`:
+A future uv-backed image could use Astral's [uv Docker integration](https://docs.astral.sh/uv/guides/integration/docker/) and put tool launchers in `/usr/local/bin`:
 
 ```dockerfile
 FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+ENV UV_TOOL_BIN_DIR=/usr/local/bin
 RUN uv tool install cowsay
 ENTRYPOINT ["cowsay"]
 ```

@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --bg: #eefaf8;
-  --ink: #06303a;
-  --a: #00697a;
+  --bg: #faf9f4;
+  --ink: #252621;
+  --a: #315854;
   --b: #a9e3e0;
   --paper: #ffffff;
   --whale: #0b7f91;
@@ -18,11 +18,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
     color-scheme: dark;
-    --bg: #062329;
+    --bg: #1b1c19;
     --ink: #e6faf8;
     --a: #6fdcd8;
     --b: #0f4d57;
-    --paper: #0c343c;
+    --paper: #242621;
   }
   :root[data-theme="alt"]:not([data-mode="light"]) {
     --bg: #2a130d;
@@ -34,11 +34,11 @@
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --bg: #062329;
+  --bg: #1b1c19;
   --ink: #e6faf8;
   --a: #6fdcd8;
   --b: #0f4d57;
-  --paper: #0c343c;
+  --paper: #242621;
 }
 :root[data-theme="alt"][data-mode="dark"] {
   --bg: #2a130d;
@@ -193,12 +193,37 @@ summary {
 details {
   border-top: 1px solid;
 }
-section:first-child {
-  text-align: center;
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
 }
-section:first-child p,
-section:first-child pre {
-  margin: 1.6rem auto 0;
+.intro p { margin: 1rem 0; }
+.intro .go {
+  background: var(--ink);
+  color: var(--paper);
+  padding: .65em 1em;
+  border-radius: .4em;
+}
+.appearance { border: 0; position: relative; }
+.appearance summary { padding: .25rem; }
+.appearance #display {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  background: var(--paper);
+  border: 1px solid;
+  padding: 1rem;
+  border-radius: .5rem;
+}
+@media (max-width: 850px) {
+  .intro { grid-template-columns: 1fr; gap: 0; padding-bottom: 1rem; }
+  .intro section { padding-bottom: .5rem; }
+  .intro figure { max-width: 34rem; }
+  .appearance { position: static; }
+  .appearance #display { right: 5%; }
 }
 pre {
   border: 0;
@@ -213,6 +238,19 @@ section:first-child pre {
 }
 figure {
   overflow-x: auto;
+}
+.desktop-preview a {
+  display: block;
+  margin: .35rem;
+}
+.desktop-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+}
+.desktop-preview figcaption {
+  margin: .6rem .35rem 0;
 }
 .scene {
   display: block;
@@ -282,7 +320,7 @@ li {
 }
 @media (max-width: 600px) {
   .scene {
-    min-width: 640px;
+    min-width: 0;
   }
 }
 .modes {

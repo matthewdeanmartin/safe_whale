@@ -2,8 +2,9 @@
 
 The working product notes live in the repository `spec/` directory:
 
-- `spec/spec_v2.md`: v2 product specification
-- `spec/learnings.md`: container and runtime lessons from development
-- `spec/codex.md`: local Codex sandbox notes
+- [v2 product specification](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/spec_v2.md)
+- [Container and runtime lessons](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/learnings.md)
+- [Local Codex sandbox notes](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/codex.md)
 
-Those files are kept outside the MkDocs tree so they can remain development notes rather than polished user documentation. The published docs focus on installation, CLI behavior, host runtime setup, and pipx compatibility.
+For instructions, start with the [browser builder](usage/browser-builder.md),
+[Python app installation](installation.md), or [CLI reference](usage/cli.md).

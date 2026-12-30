@@ -17,6 +17,7 @@ nav:
   - Home: index.md
   - Installation: installation.md
   - Usage:
+      - Browser builder: usage/browser-builder.md
       - CLI: usage/cli.md
       - pipx Compatibility: usage/pipx-compatibility.md
       - Host Runtimes: hosts.md
@@ -25,9 +26,9 @@ nav:
 validation:
   nav:
     omitted_files: warn
-  omitted_files: warn
-  absolute_links: warn
-  unrecognized_links: warn
-  anchors: warn
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
 plugins:
   - search

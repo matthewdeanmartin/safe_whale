@@ -20,6 +20,6 @@ __readme__ = "README.md"
 __credits__ = [{"name": "Matthew Martin", "email": "matthewdeanmartin@gmail.com"}]
 __keywords__ = ["safe-whale", "docker", "containers", "pipx", "tkinter"]
 __license__ = "MIT"
-__requires_python__ = ">=3.10"
+__requires_python__ = ">=3.11"
 __status__ = "2 - Pre-Alpha"
-__dependencies__ = ["platformdirs>=4.0"]
+__dependencies__: list[str] = []

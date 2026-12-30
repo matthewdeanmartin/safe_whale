@@ -52,6 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="safe-whale",
         description="Run Python CLI tools safely in Docker containers, with a pipx-like CLI.",
+        epilog="Run safe-whale with no arguments to open the desktop app. Try safe-whale run ruff -- --version in a terminal.",
         parents=[common],
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

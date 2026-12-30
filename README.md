@@ -1,6 +1,6 @@
 # safe-whale
 
-[Product page](https://matthewdeanmartin.github.io/safe_whale/) · [Demo](https://matthewdeanmartin.github.io/safe_whale/demo/) · [Documentation](https://safe-whale.readthedocs.io/en/latest/)
+[Product page](https://matthewdeanmartin.github.io/safe_whale/) · [Container builder](https://matthewdeanmartin.github.io/safe_whale/demo/) · [Documentation](https://safe-whale.readthedocs.io/en/latest/)
 
 Run Python command-line tools in hardened container images, with a small Tkinter UI for discovery, profiles, launch
 wrappers, history, and cleanup.
@@ -9,10 +9,12 @@ wrappers, history, and cleanup.
 rather than a virtual environment. Pick a PyPI CLI tool, inspect what kind of tool it is, build it once, then run it
 safely or install a wrapper command.
 
+[![Safe Whale’s Tkinter Catalog with Ruff selected, container settings above and the generated Dockerfile below.](https://raw.githubusercontent.com/matthewdeanmartin/safe_whale/main/docs/assets/tkinter-catalog.png)](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/assets/tkinter-catalog.png)
+
 ## Status
 
 - Catalog search with usage patterns for one-shot CLIs, wrapper-first tools, pipe filters, and TUI apps.
-- A `pipx`-shaped CLI for run, install, list, rebuild, uninstall, cleanup, diagnostics, and wrapper PATH guidance.
+- A `pipx`-shaped CLI for run, install, list, reinstall, uninstall, cleanup, diagnostics, and wrapper PATH guidance.
 - PyPI metadata enrichment and local metadata caching.
 - Saved profiles with stale-wrapper detection.
 - pipx-style entry-point discovery: every `console_scripts` / `gui_scripts` command a package exposes gets its own
@@ -31,15 +33,24 @@ safely or install a wrapper command.
 pipx install safe-whale
 ```
 
+Run `safe-whale --help` for the terminal commands, or `safe-whale` to open the desktop app.
+
 ### Run from a git clone, without installing
 
-This needs only Python and tkinter: no pip, no virtual environment and no access to PyPI.
+The current checkout needs Python 3.11 or newer. Opening the desktop app also needs Tkinter.
+You can start it without installing any third-party Python packages.
 
 ```bash
 git clone https://github.com/matthewdeanmartin/safe_whale.git
 cd safe_whale
 python -m safe_whale
 ```
+
+With no subcommand, `python -m safe_whale` opens the Tkinter desktop app. Choose a package there to preview its
+Dockerfile or build and run it. The [browser builder](https://matthewdeanmartin.github.io/safe_whale/demo/)
+generates a Dockerfile and a Bash or PowerShell runner without installing Python on the host. Choose
+**Install on PATH** for a self-contained command such as `safe-ruff` or `safe-ruff.ps1`.
+The [builder walkthrough](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/usage/browser-builder.md) covers the first run and PATH installation.
 
 No git? Use **Code > Download ZIP** on GitHub, unzip it, and run the last command in that folder.
 
@@ -75,13 +86,14 @@ safe-whale install ruff
 `install` builds the image, then discovers every command the package ships and installs a wrapper for each — e.g.
 `safe-whale install httpie` produces both `http` and `https`. In a terminal it first asks for the tool's usage pattern
 and whether to run with a read-only root filesystem; pass `--yes` (or `--no-input`) to skip the prompts and accept
-defaults plus any flags you supplied.
+defaults plus any flags you supplied. Secondary executables can need a different image tag.
+See the [CLI guide](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/usage/cli.md#install-wrappers) for the direct-run alternative.
 
-Global options work before or after subcommands:
+These shared options work before or after subcommands. For `run`, place them before the app name:
 
 - `--dry-run` shows Dockerfiles, build commands, run commands, profile changes, and cleanup actions without performing
   them.
-- `--log-level DEBUG|INFO|WARNING|ERROR|CRITICAL` controls logging.
+- `--log-level DEBUG|INFO|WARNING|ERROR|CRITICAL|NOTSET` controls logging.
 - `-v` / `--verbose` is a shorthand for more detailed logging.
 - `--engine docker|podman|nerdctl|finch` selects the container engine.
 - `--no-history` skips run history.
@@ -108,7 +120,7 @@ uv run ruff check safe_whale tests
 uv run mypy --hide-error-context safe_whale tests
 ```
 
-In the Codex desktop sandbox on Windows, use the workspace-local cache/temp recipe in [spec/codex.md](spec/codex.md).
+In the Codex desktop sandbox on Windows, use the workspace-local cache/temp recipe in [spec/codex.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/codex.md).
 
 ## Host Runtime Preliminaries
 
@@ -120,7 +132,7 @@ You need at least one runtime. Docker is the recommended default today.
 | macOS   | Install Docker Desktop and verify `docker info`.                                                        | Install Podman, then `podman machine init` and `podman machine start`.                                                                                                                                      | PyScript/Pyodide run in the browser.                         |
 | Linux   | Install Docker Engine from Docker’s distro docs, or Docker Desktop if you prefer. Verify `docker info`. | Install `podman` from your distro packages and verify `podman info`.                                                                                                                                        | PyScript/Pyodide run in the browser.                         |
 
-Long version: [docs/hosts.md](docs/hosts.md).
+Long version: [docs/hosts.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/hosts.md).
 
 ## Usage Patterns
 
@@ -152,7 +164,7 @@ The commands `inject`, `uninject`, `pin`, `unpin`, `runpip`, `interpreter`, and 
 compatibility, but currently return an explicit unsupported-operation message because they do not map cleanly to the
 container model yet.
 
-Long version: [docs/usage/pipx-compatibility.md](docs/usage/pipx-compatibility.md).
+Long version: [docs/usage/pipx-compatibility.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/usage/pipx-compatibility.md).
 
 ## Safety Model
 
@@ -170,13 +182,13 @@ Cleanup only targets assets safe-whale created or explicitly tracked.
 
 ## Project Docs
 
-- [docs/index.md](docs/index.md): MkDocs / Read the Docs home page.
-- [docs/installation.md](docs/installation.md): install, source checkout, and wrapper PATH setup.
-- [docs/usage/cli.md](docs/usage/cli.md): current CLI command reference.
-- [docs/usage/pipx-compatibility.md](docs/usage/pipx-compatibility.md): what matches pipx and what differs.
-- [docs/hosts.md](docs/hosts.md): Docker, Podman, and Browser Python setup notes by host OS.
-- [spec/spec_v2.md](spec/spec_v2.md): v2 product specification.
-- [spec/learnings.md](spec/learnings.md): container/runtime lessons learned during development.
-- [spec/codex.md](spec/codex.md): local Codex sandbox notes.
+- [docs/index.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/index.md): MkDocs / Read the Docs home page.
+- [docs/installation.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/installation.md): install, source checkout, and wrapper PATH setup.
+- [docs/usage/cli.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/usage/cli.md): current CLI command reference.
+- [docs/usage/pipx-compatibility.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/usage/pipx-compatibility.md): what matches pipx and what differs.
+- [docs/hosts.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/docs/hosts.md): Docker, Podman, and Browser Python setup notes by host OS.
+- [spec/spec_v2.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/spec_v2.md): v2 product specification.
+- [spec/learnings.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/learnings.md): container/runtime lessons learned during development.
+- [spec/codex.md](https://github.com/matthewdeanmartin/safe_whale/blob/main/spec/codex.md): local Codex sandbox notes.
 
-Published documentation is configured through [mkdocs.yml](mkdocs.yml) and [.readthedocs.yaml](.readthedocs.yaml).
+Published documentation is configured through [mkdocs.yml](https://github.com/matthewdeanmartin/safe_whale/blob/main/mkdocs.yml) and [.readthedocs.yaml](https://github.com/matthewdeanmartin/safe_whale/blob/main/.readthedocs.yaml).

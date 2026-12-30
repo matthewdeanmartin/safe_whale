@@ -13,24 +13,20 @@ from safe_whale.models import ManagedAsset, Profile, RunConfig, RunResult
 
 
 def _default_data_dir() -> Path:
-    """Return the per-user data folder, with or without platformdirs."""
-    try:
-        from platformdirs import user_data_dir  # pylint: disable=import-outside-toplevel
-    except ImportError:
-        # Running from a git clone with no packages. These match platformdirs' paths.
-        if sys.platform == "win32":
-            local = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
-            return Path(local) / "matthewdeanmartin" / "safe-whale"
-        if data_home := os.environ.get("XDG_DATA_HOME", "").strip():
-            return Path(data_home) / "safe-whale"
-        if sys.platform == "darwin":
-            return Path.home() / "Library" / "Application Support" / "safe-whale"
-        return Path.home() / ".local" / "share" / "safe-whale"
-    return Path(user_data_dir("safe-whale", "matthewdeanmartin"))
+    """Locate the existing per-user data directory for this OS."""
+    if sys.platform == "win32":
+        local = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
+        return Path(local) / "matthewdeanmartin" / "safe-whale"
+    data_home = Path(os.environ.get("XDG_DATA_HOME", ""))
+    if data_home.is_absolute():
+        return data_home / "safe-whale"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "safe-whale"
+    return Path.home() / ".local" / "share" / "safe-whale"
 
 
 def _data_dir() -> Path:
-    override = os.environ.get("$SAFE_WHALE_DATA_DIR")
+    override = os.environ.get("SAFE_WHALE_DATA_DIR") or os.environ.get("$SAFE_WHALE_DATA_DIR")
     if override:
         p = Path(override).expanduser()
         p.mkdir(parents=True, exist_ok=True)

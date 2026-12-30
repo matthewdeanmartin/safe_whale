@@ -8,7 +8,7 @@
     <title>Safe Whale | Run Python CLI tools in locked-down containers</title>
     <meta
       name="description"
-      content="Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them."
+      content="Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands."
     />
     <link rel="canonical" href="https://matthewdeanmartin.github.io/safe_whale/" />
     <link rel="icon" href="mark.svg" />
@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://matthewdeanmartin.github.io/safe_whale/" />
     <meta
       property="og:description"
-      content="Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them."
+      content="Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands."
     />
     <meta property="og:image" content="https://matthewdeanmartin.github.io/safe_whale/preview.png" />
     <meta property="og:image:alt" content="Safe Whale | Run Python CLI tools in locked-down containers" />
@@ -29,7 +29,7 @@
         "@type": "SoftwareSourceCode",
         "name": "safe-whale",
         "url": "https://matthewdeanmartin.github.io/safe_whale/",
-        "description": "Run command-line tools from PyPI inside hardened containers, with pipx-style commands. The tool can't read your files unless you mount them.",
+        "description": "Generate a Dockerfile and Bash or PowerShell launcher for a PyPI tool, or use the Safe Whale Python app to manage container-backed commands.",
         "programmingLanguage": "Python",
         "codeRepository": "https://github.com/matthewdeanmartin/safe_whale",
         "sameAs": "https://pypi.org/project/safe-whale/",
@@ -63,10 +63,11 @@
         >Safe Whale</strong
       >
       <nav aria-label="Project">
-        <a href="demo/">Demo</a>
+        <a href="demo/">Container builder</a>
         <a href="https://safe-whale.readthedocs.io/en/latest/">Read the Docs</a
         ><a href="https://github.com/matthewdeanmartin/safe_whale">GitHub</a>
       </nav>
+      <details class="appearance"><summary>Appearance</summary>
       <div hidden id="display">
         <label
           >Theme
@@ -129,17 +130,17 @@
           >
         </div>
       </div>
+      </details>
     </header>
     <main id="main">
-      <section>
-        <small>Safe Whale · CLI + desktop GUI · Alpha</small>
-        <h1>Try the tool.<br /><em>Keep your files out of it.</em></h1>
+      <div class="intro"><section>
+        <h1>Run Python tools in a container</h1>
         <p>
-          Safe Whale runs command-line tools from PyPI inside a locked-down container. The commands
-          look like pipx, but a tool can’t read your files unless you mount them.
+          Choose a PyPI tool and get a Dockerfile plus a Bash or PowerShell script to run it.
+          To use it from any folder, choose <b>Install on PATH</b> in the builder for a single
+          launcher with the Dockerfile built in.
         </p>
-        <pre><code>pipx install safe-whale</code></pre>
-        <p><a class="go" href="demo/">Build a command in your browser</a></p>
+        <p><a class="go" href="demo/">Build a Dockerfile and launcher</a></p>
       </section>
       <figure>
         <svg class="scene" viewBox="0 0 1000 430" role="img" aria-labelledby="scene-t">
@@ -154,20 +155,29 @@
           <text class="cmd" x="286" y="194">$ ruff check</text><text class="cmd dim" x="286" y="226">read-only disk</text><text class="cmd dim" x="286" y="254">no root, 1 GB, 1 CPU</text>
           <g class="out"><rect x="846" y="232" width="128" height="42" rx="8" /><text x="910" y="259">.env</text><rect x="800" y="300" width="174" height="42" rx="8" /><text x="887" y="327">SSH keys</text><rect x="730" y="368" width="244" height="42" rx="8" /><text x="852" y="395">your home folder</text></g>
         </svg>
-      </figure>
+      </figure></div>
       <section class="split">
         <div>
-          <h2>Run one tool, once</h2>
+          <h2>Use the Python app</h2>
           <p>
-            You need Python 3.11 or newer and a container engine. Docker gets the most use; Podman,
-            nerdctl and Finch are detected too.
+            After installation, <code>safe-whale</code> opens the desktop app. From a source checkout,
+            <code>python -m safe_whale</code> opens the same app.
+            Choose a package there to inspect its settings or start a container.
+            The browser builder works without installing Python. Running its downloads needs a container engine such as Docker.
           </p>
-          <p>Add <code>--dry-run</code> to see the Dockerfile and commands first, without running them.</p>
+          <p>For terminal use, install Safe Whale with pipx. The dry run previews the Dockerfile and commands.
+            The last command builds the image and prints Ruff’s version from inside the container.</p>
+          <pre><code>pipx install safe-whale
+safe-whale run --dry-run ruff -- --version
+safe-whale run ruff -- --version</code></pre>
         </div>
-        <pre><code>safe-whale run --dry-run ruff -- --version
-safe-whale run ruff -- --version
-safe-whale install ruff
-safe-whale list</code></pre>
+        <figure class="desktop-preview">
+          <a href="tkinter-catalog.png">
+            <img src="tkinter-catalog.png" width="1390" height="890" loading="lazy"
+              alt="Full-size screenshot of the Tkinter Catalog with Ruff selected, its container settings, and the generated Dockerfile.">
+          </a>
+          <figcaption>Ruff in the desktop app’s Catalog</figcaption>
+        </figure>
       </section>
       <section class="split">
         <div>
@@ -179,11 +189,12 @@ safe-whale list</code></pre>
           </ul>
         </div>
         <div>
-          <h2>What isn’t</h2>
+          <h2>Network and file access</h2>
           <ul>
-            <li>The network stays on until you add <code>--block-network</code>.</li>
-            <li>A folder you mount is visible to the tool.</li>
-            <li>A container is a strong fence, but it isn’t a virtual machine.</li>
+            <li>The Python CLI allows network access unless you pass <code>--block-network</code>.
+              The browser builder starts with runtime networking off.</li>
+            <li>The builder shares a folder only if you select one. It mounts that folder read-only at <code>/work</code>.</li>
+            <li>Fetching packages during the image build usually needs network access.</li>
           </ul>
         </div>
       </section>

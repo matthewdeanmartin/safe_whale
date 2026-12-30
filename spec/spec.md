@@ -208,9 +208,9 @@ ______________________________________________________________________
 - **Output streaming**: Live streaming via background thread + `after()`. Also provide a "Run in Terminal" button that
   pops open a system terminal (Windows: `wt` / `cmd`, macOS: `Terminal.app`, Linux: `x-terminal-emulator`) running the
   command interactively.
-- **Storage**: `platformdirs` user data directory (e.g. `%APPDATA%\safe-whale` on Windows, `~/.local/share/safe-whale` on
+- **Storage**: Per-user data directory (e.g. `%LOCALAPPDATA%\matthewdeanmartin\safe-whale` on Windows, `~/.local/share/safe-whale` on
   Linux).
-- **Runtime dependencies**: `platformdirs` only (besides stdlib + tkinter).
+- **Python runtime dependencies**: Standard library, including Tkinter for the GUI.
 
 ______________________________________________________________________
 

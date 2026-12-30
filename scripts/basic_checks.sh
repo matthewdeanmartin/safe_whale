@@ -24,7 +24,7 @@ export XDG_DATA_HOME="${TMP_ROOT}/xdg-data"
 export LOCALAPPDATA="${TMP_ROOT}/localappdata"
 export SAFE_WHALE_DATA_DIR="${TMP_ROOT}/data"
 export SAFE_WHALE_BIN_DIR="${TMP_ROOT}/bin"
-mkdir -p "$XDG_DATA_HOME" "$LOCALAPPDATA" "$SAFE_WHALE_DATA_DIR" "$$SAFE_WHALE_BIN_DIR"
+mkdir -p "$XDG_DATA_HOME" "$LOCALAPPDATA" "$SAFE_WHALE_DATA_DIR" "$SAFE_WHALE_BIN_DIR"
 
 run_cli() {
     "${CLI_PYTHON[@]}" -m safe_whale "$@"
@@ -33,11 +33,12 @@ run_cli() {
 check() {
     local desc="$1"
     shift
-    if "$@" > /dev/null 2>&1; then
+    if "$@" > "${TMP_ROOT}/last-check.log" 2>&1; then
         echo "  PASS: $desc"
         ((PASS++))
     else
         echo "  FAIL: $desc  (cmd: $*)"
+        cat "${TMP_ROOT}/last-check.log"
         ((FAIL++))
     fi
 }
@@ -108,7 +109,7 @@ check "dry-run install" run_cli install --dry-run --engine docker ruff
 check "dry-run install-all" run_cli install-all --dry-run --engine docker "${TMP_ROOT}/pipx-list.json"
 
 # Seed an isolated profile so dry-run operations that require installed profiles can exercise their happy paths.
-check "seed isolated profile" run_cli install --skip-build --no-wrapper --engine docker ruff
+check "seed isolated profile" run_cli install --yes --skip-build --no-wrapper --engine docker ruff
 check "dry-run uninstall" run_cli uninstall --dry-run ruff
 check "dry-run uninstall-all" run_cli uninstall-all --dry-run
 check "dry-run reinstall" run_cli reinstall --dry-run ruff

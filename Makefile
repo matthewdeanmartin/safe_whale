@@ -14,7 +14,7 @@ PYTHON_TARGETS := safe_whale tests
 	security bandit \
 	smoke test test-ci tox \
 	typecheck typecheck-mypy \
-	build \
+	build check-wheel check-builder check-docs \
 	check check-ci \
 	help
 
@@ -32,6 +32,9 @@ help:
 	@echo "  typecheck     Run mypy strict"
 	@echo "  security      Run bandit"
 	@echo "  build         Build wheel"
+	@echo "  check-wheel   Install the built wheel and exercise both CLI commands"
+	@echo "  check-docs    Build the Read the Docs site with strict link and navigation checks"
+	@echo "  check-builder Download and test browser launchers (Chrome or Edge, Bash, PowerShell, Docker)"
 	@echo "  check         Full local quality gate"
 	@echo "  check-ci      CI quality gate"
 
@@ -100,8 +103,17 @@ typecheck-mypy:
 build:
 	@$(UV) build
 
-check: lint-check security test typecheck
+check-wheel:
+	@$(UV) run --locked python -X utf8 scripts/check_wheel.py
+
+check-builder:
+	@$(UV) run --locked --group browser python -X utf8 scripts/check_builder.py
+
+check-docs:
+	@$(UV) run --no-project --with-requirements docs/requirements.txt python -X utf8 -m mkdocs build --strict --site-dir .tmp/docs-check
+
+check: lint-check security test typecheck check-wheel
 	@echo "All checks passed."
 
-check-ci: lint-check security test-ci typecheck smoke
+check-ci: lint-check security test-ci typecheck smoke check-wheel check-builder check-docs
 	@echo "CI checks passed."

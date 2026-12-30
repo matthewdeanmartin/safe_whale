@@ -5,6 +5,9 @@
 - Container engines for the main goal: run PyPI command-line tools in hardened Docker/Podman-style containers.
 - Browser Python for PyScript/Pyodide experiments that run inside the browser sandbox.
 
+The [website’s container builder](usage/browser-builder.md) belongs to the first workflow. It generates
+a Bash or PowerShell launcher for a local container engine. **Browser Python** is a tab in the desktop app.
+
 Browser Python is useful for browser-compatible Python snippets and pure-Python packages. It is not a replacement for Docker/Podman and is not expected to run arbitrary PyPI CLI tools.
 
 Official references:
