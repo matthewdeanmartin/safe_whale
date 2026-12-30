@@ -14,7 +14,7 @@ __all__ = [
 ]
 
 __title__ = "safe-whale"
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __description__ = "Run Python CLI tools safely in Docker containers — as easy as pipx"
 __readme__ = "README.md"
 __credits__ = [{"name": "Matthew Martin", "email": "matthewdeanmartin@gmail.com"}]

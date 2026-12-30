@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "tag": "v0.2.0",
+  "version": "0.2.0",
+  "base_sha": "767753e00f75721edc7ff2e9f13cb0328d49d442",
+  "component": "default",
+  "repository": "matthewdeanmartin/safe_whale",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": [
+    "pyproject.toml",
+    "safe_whale/__about__.py",
+    "uv.lock"
+  ]
+}
